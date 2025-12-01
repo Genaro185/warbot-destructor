@@ -1,0 +1,608 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WARBOT MAKER: EGGBEATER XIMM | Dashboard</title>
+    
+    <!-- Tailwind CSS CDN (Estilos modernos) -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts (Tipografías futuristas) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+    
+    <!-- FontAwesome CDN (Iconos) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        war: {
+                            dark: '#0f0f0f',
+                            panel: '#1a1a1a',
+                            yellow: '#fbbf24',
+                            red: '#ef4444',
+                            blue: '#3b82f6',
+                            accent: '#00d4ff'
+                        }
+                    },
+                    fontFamily: {
+                        orbitron: ['Orbitron', 'sans-serif'],
+                        roboto: ['Roboto', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Estilos Base Estilo Cyberpunk/Ingeniería */
+        body {
+            font-family: 'Roboto', sans-serif;
+            background: linear-gradient(135deg, #020617 0%, #111827 100%);
+            color: #e5e7eb;
+        }
+        
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Orbitron', sans-serif;
+        }
+        
+        /* Efecto de Navegación Activa */
+        .sidebar-link.active {
+            background: rgba(59, 130, 246, 0.15);
+            border-left: 3px solid #3b82f6;
+            color: #60a5fa;
+            box-shadow: 0 0 15px rgba(59, 130, 246, 0.1);
+        }
+        
+        /* Tarjetas con efecto cristal */
+        .step-card {
+            background: rgba(30, 30, 40, 0.7);
+            border: 1px solid #374151;
+            backdrop-filter: blur(12px);
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        .step-card:hover {
+            border-color: #3b82f6;
+            transform: translateY(-4px);
+            box-shadow: 0 10px 40px -10px rgba(59, 130, 246, 0.3);
+        }
+
+        /* Scrollbar personalizada */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #0f0f0f; }
+        ::-webkit-scrollbar-thumb { background: #374151; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #3b82f6; }
+        
+        /* Efecto Zoom en Imágenes */
+        .component-img {
+            transition: transform 0.5s ease;
+        }
+        .group:hover .component-img {
+            transform: scale(1.1);
+        }
+
+        /* Botones de Acceso Rápido */
+        .quick-btn {
+            background: linear-gradient(145deg, #1f2937, #111827);
+            border: 1px solid #374151;
+            transition: all 0.3s;
+        }
+        .quick-btn:hover {
+            border-color: #3b82f6;
+            transform: translateY(-3px);
+            box-shadow: 0 0 20px rgba(59, 130, 246, 0.2);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header Sticky -->
+    <header class="sticky top-0 z-50 bg-black/80 backdrop-blur-md border-b border-blue-900/30 shadow-2xl">
+        <div class="container mx-auto px-4 py-4">
+            <div class="flex items-center justify-between">
+                <div class="flex items-center gap-3">
+                    <i class="fas fa-microchip text-blue-500 text-3xl animate-pulse"></i>
+                    <div>
+                        <h1 class="text-xl md:text-2xl font-black text-white tracking-widest leading-none">
+                            WARBOT<span class="text-blue-500">ESP32</span>
+                        </h1>
+                        <span class="text-[10px] text-gray-400 font-mono tracking-widest">SYSTEM ONLINE</span>
+                    </div>
+                </div>
+                <button id="mobileMenuBtn" class="lg:hidden p-2 text-blue-500 text-2xl hover:text-white transition border border-transparent hover:border-blue-500 rounded">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Menú Móvil (Overlay) -->
+    <nav id="mobileMenu" class="hidden lg:hidden bg-gray-900/95 backdrop-blur-xl border-b border-blue-600 fixed top-[73px] left-0 w-full z-40 shadow-2xl transition-all duration-300 transform origin-top">
+        <div class="container mx-auto px-4 py-6 space-y-3">
+            <a href="#hero" class="mobile-link block py-3 px-4 text-white font-bold bg-white/5 rounded border-l-4 border-blue-500 hover:bg-blue-500/20 transition flex items-center justify-between">
+                <span>INICIO</span> <i class="fas fa-home opacity-50"></i>
+            </a>
+            <a href="#materiales" class="mobile-link block py-3 px-4 text-gray-300 hover:text-white hover:bg-blue-500/10 rounded border-l-4 border-transparent hover:border-blue-500 transition flex items-center justify-between">
+                <span>COMPONENTES</span> <i class="fas fa-tools opacity-50"></i>
+            </a>
+            <a href="#armado" class="mobile-link block py-3 px-4 text-gray-300 hover:text-white hover:bg-blue-500/10 rounded border-l-4 border-transparent hover:border-blue-500 transition flex items-center justify-between">
+                <span>ARMADO</span> <i class="fas fa-cogs opacity-50"></i>
+            </a>
+            <a href="#codigo" class="mobile-link block py-3 px-4 text-gray-300 hover:text-white hover:bg-blue-500/10 rounded border-l-4 border-transparent hover:border-blue-500 transition flex items-center justify-between">
+                <span>CÓDIGO ESP32</span> <i class="fas fa-code opacity-50"></i>
+            </a>
+        </div>
+    </nav>
+
+    <!-- Contenedor Principal -->
+    <div class="container mx-auto px-4 py-8 flex gap-8">
+        
+        <!-- Sidebar Desktop (Barra Lateral) -->
+        <aside class="hidden lg:block w-72 sticky top-28 self-start flex-shrink-0">
+            <div class="bg-gray-900/60 border border-gray-700 rounded-2xl p-6 shadow-xl backdrop-blur-sm">
+                <h3 class="text-blue-500 font-bold text-xs tracking-[0.2em] mb-6 border-b border-gray-700 pb-4">
+                    PANEL DE CONTROL
+                </h3>
+                <nav class="space-y-2">
+                    <a href="#hero" class="sidebar-link block px-4 py-3 rounded-lg text-sm font-medium text-gray-400 hover:text-white transition group flex items-center gap-3">
+                        <i class="fas fa-home w-5"></i> Inicio
+                    </a>
+                    <a href="#materiales" class="sidebar-link block px-4 py-3 rounded-lg text-sm font-medium text-gray-400 hover:text-white transition group flex items-center gap-3">
+                        <i class="fas fa-box-open w-5"></i> BOM (Materiales)
+                    </a>
+                    <a href="#armado" class="sidebar-link block px-4 py-3 rounded-lg text-sm font-medium text-gray-400 hover:text-white transition group flex items-center gap-3">
+                        <i class="fas fa-hammer w-5"></i> Montaje Sándwich
+                    </a>
+                    <a href="#circuito" class="sidebar-link block px-4 py-3 rounded-lg text-sm font-medium text-gray-400 hover:text-white transition group flex items-center gap-3">
+                        <i class="fas fa-project-diagram w-5"></i> Diagrama ESP32
+                    </a>
+                    <a href="#codigo" class="sidebar-link block px-4 py-3 rounded-lg text-sm font-medium text-gray-400 hover:text-white transition group flex items-center gap-3">
+                        <i class="fas fa-laptop-code w-5"></i> Código C++
+                    </a>
+                </nav>
+            </div>
+        </aside>
+
+        <!-- Contenido Central -->
+        <main class="flex-1 w-full max-w-5xl">
+            
+            <!-- Sección Hero (Portada) -->
+            <section id="hero" class="mb-20 scroll-mt-32">
+                <div class="step-card rounded-3xl p-8 md:p-12 text-center relative overflow-hidden mb-10 shadow-2xl">
+                    <!-- Fondo Épico de Robot -->
+                    <div class="absolute inset-0 bg-[url('https://images.unsplash.com/photo-1535378433864-843177812d45?q=80&w=2000')] bg-cover bg-center opacity-20 hover:scale-105 transition duration-[30s]"></div>
+                    <div class="absolute inset-0 bg-gradient-to-t from-gray-900 via-gray-900/90 to-transparent"></div>
+                    
+                    <div class="relative z-10">
+                        <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-blue-500/10 text-blue-400 border border-blue-500/20 mb-8 text-xs font-bold tracking-wider">
+                            <span class="w-2 h-2 rounded-full bg-blue-500 animate-pulse"></span>
+                            PROYECTO FINAL: SEMANA 16
+                        </div>
+                        <h2 class="text-4xl md:text-7xl font-black text-white mb-6 tracking-tight drop-shadow-lg">
+                            EGGBEATER <span class="text-transparent bg-clip-text bg-gradient-to-r from-blue-400 to-cyan-300">XIMM</span>
+                        </h2>
+                        <p class="text-lg md:text-xl text-gray-400 mb-10 max-w-2xl mx-auto leading-relaxed">
+                            Plataforma de combate ligera de alto rendimiento. Chasis híbrido, control ESP32 Dual-Core y arma de inercia vertical.
+                        </p>
+                        
+                        <!-- Grid de Estadísticas (Extraído del DOC) -->
+                        <div class="grid grid-cols-2 md:grid-cols-4 gap-4 max-w-4xl mx-auto mb-10">
+                            <div class="bg-gray-800/40 p-4 rounded-xl border border-gray-700 backdrop-blur">
+                                <div class="text-xl md:text-2xl font-black text-white">ESP32</div>
+                                <div class="text-[10px] uppercase tracking-wider text-gray-500">CEREBRO</div>
+                            </div>
+                            <div class="bg-gray-800/40 p-4 rounded-xl border border-gray-700 backdrop-blur">
+                                <div class="text-xl md:text-2xl font-black text-blue-400">7.4V</div>
+                                <div class="text-[10px] uppercase tracking-wider text-gray-500">LIPO 2S</div>
+                            </div>
+                            <div class="bg-gray-800/40 p-4 rounded-xl border border-gray-700 backdrop-blur">
+                                <div class="text-xl md:text-2xl font-black text-yellow-500">L298N</div>
+                                <div class="text-[10px] uppercase tracking-wider text-gray-500">DRIVER</div>
+                            </div>
+                            <div class="bg-gray-800/40 p-4 rounded-xl border border-gray-700 backdrop-blur">
+                                <div class="text-xl md:text-2xl font-black text-red-500">ACTIVA</div>
+                                <div class="text-[10px] uppercase tracking-wider text-gray-500">ARMA</div>
+                            </div>
+                        </div>
+
+                        <!-- Botones de Acceso Rápido -->
+                        <div class="grid grid-cols-2 md:grid-cols-4 gap-4 max-w-4xl mx-auto">
+                            <a href="#materiales" class="quick-btn p-4 rounded-xl flex flex-col items-center justify-center gap-3 text-gray-400 hover:text-white group">
+                                <i class="fas fa-list text-2xl text-blue-500 group-hover:scale-110 transition"></i>
+                                <span class="font-bold text-xs uppercase tracking-wider">Lista BOM</span>
+                            </a>
+                            <a href="#armado" class="quick-btn p-4 rounded-xl flex flex-col items-center justify-center gap-3 text-gray-400 hover:text-white group">
+                                <i class="fas fa-layer-group text-2xl text-yellow-500 group-hover:scale-110 transition"></i>
+                                <span class="font-bold text-xs uppercase tracking-wider">Chasis</span>
+                            </a>
+                            <a href="#codigo" class="quick-btn p-4 rounded-xl flex flex-col items-center justify-center gap-3 text-gray-400 hover:text-white group">
+                                <i class="fab fa-bluetooth text-2xl text-green-500 group-hover:scale-110 transition"></i>
+                                <span class="font-bold text-xs uppercase tracking-wider">Código</span>
+                            </a>
+                            <a href="#circuito" class="quick-btn p-4 rounded-xl flex flex-col items-center justify-center gap-3 text-gray-400 hover:text-white group">
+                                <i class="fas fa-plug text-2xl text-red-500 group-hover:scale-110 transition"></i>
+                                <span class="font-bold text-xs uppercase tracking-wider">Pines</span>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Sección 1: Materiales (BOM) con FOTOS REALES -->
+            <section id="materiales" class="mb-20 scroll-mt-32">
+                <div class="flex items-center mb-8 gap-4">
+                    <span class="flex items-center justify-center w-12 h-12 rounded-xl bg-blue-600/20 text-blue-500 font-black text-xl border border-blue-500/30">01</span>
+                    <h2 class="text-3xl font-bold text-white tracking-wide">COMPONENTES (BOM)</h2>
+                </div>
+
+                <div class="grid grid-cols-2 md:grid-cols-3 gap-6">
+                    <!-- ESP32 -->
+                    <div class="group relative overflow-hidden rounded-xl border border-gray-700 bg-gray-800">
+                        <div class="aspect-video overflow-hidden bg-white flex items-center justify-center p-4">
+                            <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/2/20/ESP32_Espressif_ESP-WROOM-32_Dev_Board.jpg/640px-ESP32_Espressif_ESP-WROOM-32_Dev_Board.jpg" alt="ESP32" class="component-img w-full h-full object-contain">
+                        </div>
+                        <div class="p-5">
+                            <h3 class="font-bold text-white mb-1">ESP32 DevKit V1</h3>
+                            <p class="text-xs text-gray-400">Microcontrolador 32-bits Dual Core con WiFi/BT.</p>
+                        </div>
+                    </div>
+
+                    <!-- Motores Azules (TT) - TRUCO CSS PARA COLOR -->
+                    <div class="group relative overflow-hidden rounded-xl border border-gray-700 bg-gray-800">
+                        <div class="aspect-video overflow-hidden bg-white flex items-center justify-center p-4">
+                            <!-- Usamos filtro hue-rotate para convertir el motor amarillo en azul como en tu proyecto -->
+                            <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/7/7f/Tt_motor_yellow.jpg/640px-Tt_motor_yellow.jpg" alt="Motor TT" class="component-img w-full h-full object-contain" style="filter: hue-rotate(190deg);">
+                        </div>
+                        <div class="p-5">
+                            <h3 class="font-bold text-white mb-1">2x Motores TT (Azul)</h3>
+                            <p class="text-xs text-gray-400">Relación 1:48. Caja reductora plástica.</p>
+                        </div>
+                    </div>
+
+                    <!-- Driver L298N -->
+                    <div class="group relative overflow-hidden rounded-xl border border-gray-700 bg-gray-800">
+                        <div class="aspect-video overflow-hidden bg-white flex items-center justify-center p-4">
+                            <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/d/d3/L298N_Motor_Driver_Module.jpg/640px-L298N_Motor_Driver_Module.jpg" alt="L298N" class="component-img w-full h-full object-contain">
+                        </div>
+                        <div class="p-5">
+                            <h3 class="font-bold text-white mb-1">Driver L298N</h3>
+                            <p class="text-xs text-gray-400">Puente H Dual para control de potencia.</p>
+                        </div>
+                    </div>
+
+                    <!-- Batería -->
+                    <div class="group relative overflow-hidden rounded-xl border border-gray-700 bg-gray-800">
+                        <div class="aspect-video overflow-hidden bg-white flex items-center justify-center p-4">
+                            <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/d/d0/18650_Li-Ion.jpg/640px-18650_Li-Ion.jpg" alt="Batería 18650" class="component-img w-full h-full object-contain">
+                        </div>
+                        <div class="p-5">
+                            <h3 class="font-bold text-white mb-1">Li-Ion 2S (7.4V)</h3>
+                            <p class="text-xs text-gray-400">Pack de celdas 18650 de alta descarga.</p>
+                        </div>
+                    </div>
+
+                    <!-- Chasis -->
+                    <div class="group relative overflow-hidden rounded-xl border border-gray-700 bg-gray-800">
+                        <div class="aspect-video overflow-hidden bg-black flex items-center justify-center">
+                             <img src="https://images.unsplash.com/photo-1618335829737-2228915674e0?q=80&w=1000&auto=format&fit=crop" alt="Piezas 3D" class="component-img w-full h-full object-cover opacity-80">
+                        </div>
+                        <div class="p-5">
+                            <h3 class="font-bold text-white mb-1">Chasis Híbrido</h3>
+                            <p class="text-xs text-gray-400">Diseño "Sándwich": Acrílico + PLA + Varillas.</p>
+                        </div>
+                    </div>
+
+                    <!-- Arma -->
+                    <div class="group relative overflow-hidden rounded-xl border border-gray-700 bg-gray-800">
+                        <div class="aspect-video overflow-hidden bg-black flex items-center justify-center">
+                             <img src="https://images.unsplash.com/photo-1581092160562-40aa08e78837?q=80&w=1000&auto=format&fit=crop" alt="Mecanismo" class="component-img w-full h-full object-cover opacity-80">
+                        </div>
+                        <div class="p-5">
+                            <h3 class="font-bold text-white mb-1">Sistema Arma</h3>
+                            <p class="text-xs text-gray-400">Motor 130 + Correa + Tambor vertical.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Sección 2: Montaje -->
+            <section id="armado" class="mb-20 scroll-mt-32">
+                <div class="flex items-center mb-8 gap-4">
+                    <span class="flex items-center justify-center w-12 h-12 rounded-xl bg-blue-600/20 text-blue-500 font-black text-xl border border-blue-500/30">02</span>
+                    <h2 class="text-3xl font-bold text-white tracking-wide">MONTAJE ESTRUCTURAL</h2>
+                </div>
+
+                <div class="space-y-6 relative before:absolute before:inset-0 before:ml-5 before:-translate-x-px md:before:mx-auto md:before:translate-x-0 before:h-full before:w-0.5 before:bg-gradient-to-b before:from-transparent before:via-gray-700 before:to-transparent">
+                    
+                    <!-- Paso 1 -->
+                    <div class="relative flex items-center justify-between md:justify-normal md:odd:flex-row-reverse group">
+                        <div class="flex items-center justify-center w-10 h-10 rounded-full border border-gray-600 bg-gray-800 text-blue-400 font-bold shrink-0 md:order-1 md:group-odd:-translate-x-1/2 md:group-even:translate-x-1/2 shadow-lg z-10">1</div>
+                        <div class="w-[calc(100%-4rem)] md:w-[calc(50%-2.5rem)] p-6 rounded-2xl border border-gray-700 bg-gray-800/60 shadow-xl backdrop-blur-sm">
+                            <h3 class="text-lg font-bold text-white mb-2">Estructura Base</h3>
+                            <p class="text-sm text-gray-400">Ensamblaje tipo "Sándwich" usando placas de acrílico cortadas a láser (3mm) arriba y abajo, unidas mediante varillas roscadas y piezas laterales impresas en 3D (PLA/PETG) para rigidez.</p>
+                        </div>
+                    </div>
+
+                    <!-- Paso 2 -->
+                    <div class="relative flex items-center justify-between md:justify-normal md:odd:flex-row-reverse group">
+                        <div class="flex items-center justify-center w-10 h-10 rounded-full border border-gray-600 bg-gray-800 text-blue-400 font-bold shrink-0 md:order-1 md:group-odd:-translate-x-1/2 md:group-even:translate-x-1/2 shadow-lg z-10">2</div>
+                        <div class="w-[calc(100%-4rem)] md:w-[calc(50%-2.5rem)] p-6 rounded-2xl border border-gray-700 bg-gray-800/60 shadow-xl backdrop-blur-sm">
+                            <h3 class="text-lg font-bold text-white mb-2">Sistema de Tracción</h3>
+                            <p class="text-sm text-gray-400">Instalación de los 2 motores TT (Caja Azul) en los soportes laterales. Se aplica soldadura de cables trenzados a los terminales para cancelar ruido electromagnético (EMI).</p>
+                        </div>
+                    </div>
+
+                    <!-- Paso 3 -->
+                    <div class="relative flex items-center justify-between md:justify-normal md:odd:flex-row-reverse group">
+                        <div class="flex items-center justify-center w-10 h-10 rounded-full border border-gray-600 bg-gray-800 text-blue-400 font-bold shrink-0 md:order-1 md:group-odd:-translate-x-1/2 md:group-even:translate-x-1/2 shadow-lg z-10">3</div>
+                        <div class="w-[calc(100%-4rem)] md:w-[calc(50%-2.5rem)] p-6 rounded-2xl border border-gray-700 bg-gray-800/60 shadow-xl backdrop-blur-sm">
+                            <h3 class="text-lg font-bold text-white mb-2">Arma Eggbeater</h3>
+                            <p class="text-sm text-gray-400">Montaje del motor DC Tipo 130 de alta velocidad. Se conecta al tambor vertical mediante un sistema de poleas y correa de goma, ajustando la tensión para evitar deslizamientos.</p>
+                        </div>
+                    </div>
+
+                    <!-- Paso 4 -->
+                    <div class="relative flex items-center justify-between md:justify-normal md:odd:flex-row-reverse group">
+                        <div class="flex items-center justify-center w-10 h-10 rounded-full border border-gray-600 bg-gray-800 text-blue-400 font-bold shrink-0 md:order-1 md:group-odd:-translate-x-1/2 md:group-even:translate-x-1/2 shadow-lg z-10">4</div>
+                        <div class="w-[calc(100%-4rem)] md:w-[calc(50%-2.5rem)] p-6 rounded-2xl border border-gray-700 bg-gray-800/60 shadow-xl backdrop-blur-sm">
+                            <h3 class="text-lg font-bold text-white mb-2">Integración Electrónica</h3>
+                            <p class="text-sm text-gray-400">El ESP32 y el driver L298N se fijan en el espacio central protegido. Se realiza el cableado de potencia desde la batería Li-Ion 2S y se cierran las tapas.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Sección 3: Diagrama -->
+            <section id="circuito" class="mb-20 scroll-mt-32">
+                <div class="flex items-center mb-8 gap-4">
+                    <span class="flex items-center justify-center w-12 h-12 rounded-xl bg-blue-600/20 text-blue-500 font-black text-xl border border-blue-500/30">03</span>
+                    <h2 class="text-3xl font-bold text-white tracking-wide">CONEXIONES ESP32</h2>
+                </div>
+
+                <div class="step-card rounded-2xl p-8 shadow-2xl">
+                    <p class="text-gray-400 mb-8 font-mono text-sm border-l-4 border-yellow-500 pl-4">
+                        <i class="fas fa-exclamation-triangle text-yellow-500 mr-2"></i>
+                        IMPORTANTE: El ESP32 funciona a 3.3V lógica. No conectar sensores de 5V directamente a los pines digitales sin divisor de voltaje.
+                    </p>
+                    
+                    <div class="grid md:grid-cols-2 gap-8 font-mono text-xs md:text-sm">
+                        <div class="bg-gray-900/80 p-6 rounded-xl border border-gray-700">
+                            <h4 class="text-yellow-400 font-bold mb-4 pb-2 border-b border-gray-700 flex items-center gap-2">
+                                <i class="fas fa-random"></i> DRIVER L298N → ESP32
+                            </h4>
+                            <ul class="space-y-3">
+                                <li class="flex justify-between items-center p-2 hover:bg-gray-800 rounded transition">
+                                    <span>ENA (Vel A)</span> <span class="text-gray-500">──►</span> <span class="text-white font-bold bg-blue-900 px-2 py-0.5 rounded">GPIO 13</span>
+                                </li>
+                                <li class="flex justify-between items-center p-2 hover:bg-gray-800 rounded transition">
+                                    <span>IN1 (Dir A)</span> <span class="text-gray-500">──►</span> <span class="text-white font-bold bg-blue-900 px-2 py-0.5 rounded">GPIO 12</span>
+                                </li>
+                                <li class="flex justify-between items-center p-2 hover:bg-gray-800 rounded transition">
+                                    <span>IN2 (Dir A)</span> <span class="text-gray-500">──►</span> <span class="text-white font-bold bg-blue-900 px-2 py-0.5 rounded">GPIO 14</span>
+                                </li>
+                                <li class="flex justify-between items-center p-2 hover:bg-gray-800 rounded transition">
+                                    <span>IN3 (Dir B)</span> <span class="text-gray-500">──►</span> <span class="text-white font-bold bg-blue-900 px-2 py-0.5 rounded">GPIO 27</span>
+                                </li>
+                                <li class="flex justify-between items-center p-2 hover:bg-gray-800 rounded transition">
+                                    <span>IN4 (Dir B)</span> <span class="text-gray-500">──►</span> <span class="text-white font-bold bg-blue-900 px-2 py-0.5 rounded">GPIO 26</span>
+                                </li>
+                                <li class="flex justify-between items-center p-2 hover:bg-gray-800 rounded transition">
+                                    <span>ENB (Vel B)</span> <span class="text-gray-500">──►</span> <span class="text-white font-bold bg-blue-900 px-2 py-0.5 rounded">GPIO 25</span>
+                                </li>
+                            </ul>
+                        </div>
+                        <div class="bg-gray-900/80 p-6 rounded-xl border border-gray-700">
+                            <h4 class="text-red-400 font-bold mb-4 pb-2 border-b border-gray-700 flex items-center gap-2">
+                                <i class="fas fa-bolt"></i> ARMA Y ENERGÍA
+                            </h4>
+                            <ul class="space-y-3">
+                                <li class="flex justify-between items-center p-2 hover:bg-gray-800 rounded transition">
+                                    <span>MOSFET/RELAY</span> <span class="text-gray-500">──►</span> <span class="text-white font-bold bg-blue-900 px-2 py-0.5 rounded">GPIO 33 (Arma)</span>
+                                </li>
+                                <li class="flex justify-between items-center p-2 hover:bg-gray-800 rounded transition">
+                                    <span>BATERÍA (+)</span> <span class="text-gray-500">──►</span> <span class="text-white font-bold bg-red-900 px-2 py-0.5 rounded">L298N 12V</span>
+                                </li>
+                                <li class="flex justify-between items-center p-2 hover:bg-gray-800 rounded transition">
+                                    <span>L298N 5V</span> <span class="text-gray-500">──►</span> <span class="text-white font-bold bg-red-900 px-2 py-0.5 rounded">ESP32 VIN</span>
+                                </li>
+                                <li class="flex justify-between items-center p-2 hover:bg-gray-800 rounded transition">
+                                    <span>GND (Común)</span> <span class="text-gray-500">──►</span> <span class="text-white font-bold bg-gray-700 px-2 py-0.5 rounded">TODOS LOS GND</span>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Sección 4: Código -->
+            <section id="codigo" class="mb-20 scroll-mt-32">
+                <div class="flex items-center mb-8 gap-4">
+                    <span class="flex items-center justify-center w-12 h-12 rounded-xl bg-blue-600/20 text-blue-500 font-black text-xl border border-blue-500/30">04</span>
+                    <h2 class="text-3xl font-bold text-white tracking-wide">CÓDIGO (ESP32 BLUETOOTH)</h2>
+                </div>
+
+                <div class="bg-[#1e1e1e] rounded-2xl overflow-hidden shadow-2xl border border-gray-700">
+                    <div class="flex justify-between items-center px-4 py-3 bg-[#252526] border-b border-gray-700">
+                        <span class="text-xs text-gray-400 font-mono flex items-center gap-2"><i class="fas fa-file-code"></i> warbot_esp32.ino</span>
+                        <button id="copyBtn" class="bg-blue-600 hover:bg-blue-500 text-white text-xs font-bold px-4 py-1.5 rounded transition flex items-center gap-2 shadow-lg">
+                            <i class="fas fa-copy"></i> COPIAR
+                        </button>
+                    </div>
+                    <pre class="p-6 overflow-x-auto text-sm font-mono text-gray-300 leading-relaxed max-h-[500px] overflow-y-auto"><code id="codeBlock">/*
+  WARBOT "EGGBEATER XIMM" - ESP32 Firmware
+  Plataforma: ESP32 DevKit V1
+  Driver: L298N
+  Conexión: Bluetooth Serial Nativo (Sin HC-05 externo)
+  App: "Serial Bluetooth Terminal" o similar
+*/
+
+#include "BluetoothSerial.h"
+
+// Objeto Bluetooth
+BluetoothSerial SerialBT;
+
+// --- DEFINICIÓN DE PINES (GPIO) ---
+// Motor A (Izquierda)
+const int ENA = 13;
+const int IN1 = 12;
+const int IN2 = 14;
+
+// Motor B (Derecha)
+const int IN3 = 27;
+const int IN4 = 26;
+const int ENB = 25;
+
+// Arma (Relay o MOSFET)
+const int WEAPON_PIN = 33; 
+
+// Configuración PWM ESP32
+const int freq = 30000;
+const int pwmChannelA = 0;
+const int pwmChannelB = 1;
+const int resolution = 8;
+int speedVal = 255; // Velocidad 0-255
+
+void setup() {
+  Serial.begin(115200);
+  
+  // Nombre del Bluetooth
+  SerialBT.begin("WARBOT_ESP32_XIMM"); 
+  Serial.println("El dispositivo Bluetooth está listo para emparejar");
+
+  // Configurar Pines
+  pinMode(IN1, OUTPUT); pinMode(IN2, OUTPUT);
+  pinMode(IN3, OUTPUT); pinMode(IN4, OUTPUT);
+  pinMode(WEAPON_PIN, OUTPUT);
+
+  // Configurar PWM (ESP32 usa ledc)
+  ledcSetup(pwmChannelA, freq, resolution);
+  ledcSetup(pwmChannelB, freq, resolution);
+  ledcAttachPin(ENA, pwmChannelA);
+  ledcAttachPin(ENB, pwmChannelB);
+}
+
+void loop() {
+  if (SerialBT.available()) {
+    char command = SerialBT.read();
+    
+    // Detener antes de cambiar (protección)
+    // stopMotors(); 
+
+    switch (command) {
+      case 'F': moveForward(); break;
+      case 'B': moveBackward(); break;
+      case 'L': turnLeft(); break;
+      case 'R': turnRight(); break;
+      case 'S': stopMotors(); break;
+      case 'W': activateWeapon(); break; // Arma ON
+      case 'w': deactivateWeapon(); break; // Arma OFF
+      // Control de velocidad (1-9)
+      case '1': speedVal = 100; break;
+      case '5': speedVal = 180; break;
+      case '9': speedVal = 255; break;
+    }
+  }
+}
+
+// --- FUNCIONES DE MOVIMIENTO ---
+
+void moveForward() {
+  digitalWrite(IN1, HIGH); digitalWrite(IN2, LOW);
+  digitalWrite(IN3, HIGH); digitalWrite(IN4, LOW);
+  ledcWrite(pwmChannelA, speedVal);
+  ledcWrite(pwmChannelB, speedVal);
+}
+
+void moveBackward() {
+  digitalWrite(IN1, LOW); digitalWrite(IN2, HIGH);
+  digitalWrite(IN3, LOW); digitalWrite(IN4, HIGH);
+  ledcWrite(pwmChannelA, speedVal);
+  ledcWrite(pwmChannelB, speedVal);
+}
+
+void turnLeft() {
+  digitalWrite(IN1, LOW); digitalWrite(IN2, HIGH);
+  digitalWrite(IN3, HIGH); digitalWrite(IN4, LOW);
+  ledcWrite(pwmChannelA, speedVal);
+  ledcWrite(pwmChannelB, speedVal);
+}
+
+void turnRight() {
+  digitalWrite(IN1, HIGH); digitalWrite(IN2, LOW);
+  digitalWrite(IN3, LOW); digitalWrite(IN4, HIGH);
+  ledcWrite(pwmChannelA, speedVal);
+  ledcWrite(pwmChannelB, speedVal);
+}
+
+void stopMotors() {
+  digitalWrite(IN1, LOW); digitalWrite(IN2, LOW);
+  digitalWrite(IN3, LOW); digitalWrite(IN4, LOW);
+  ledcWrite(pwmChannelA, 0);
+  ledcWrite(pwmChannelB, 0);
+}
+
+void activateWeapon() {
+  digitalWrite(WEAPON_PIN, HIGH);
+}
+
+void deactivateWeapon() {
+  digitalWrite(WEAPON_PIN, LOW);
+}</code></pre>
+                </div>
+            </section>
+
+        </main>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-black border-t border-gray-800 mt-20 py-10">
+        <div class="container mx-auto px-4 text-center">
+            <h2 class="font-orbitron text-2xl font-bold text-white mb-2">WARBOT MAKER</h2>
+            <p class="text-xs text-gray-700 mt-4 font-mono">
+                Proyecto Académico - Tecsup Semestre III <br>
+                Desarrollado por: Ccoata Huaycho, Hilasaca Humpiri, Gainza Manrique
+            </p>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script>
+        // Menu Móvil Toggle
+        const btn = document.getElementById('mobileMenuBtn');
+        const menu = document.getElementById('mobileMenu');
+        const mobileLinks = document.querySelectorAll('.mobile-link');
+
+        btn.addEventListener('click', () => {
+            menu.classList.toggle('hidden');
+        });
+
+        mobileLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                menu.classList.add('hidden');
+            });
+        });
+
+        // Copiar Código
+        document.getElementById('copyBtn').addEventListener('click', () => {
+            const code = document.getElementById('codeBlock').innerText;
+            navigator.clipboard.writeText(code).then(() => {
+                const btn = document.getElementById('copyBtn');
+                const originalText = btn.innerHTML;
+                btn.innerHTML = '<i class="fas fa-check"></i> ¡COPIADO!';
+                btn.classList.replace('bg-blue-600', 'bg-green-600');
+                
+                setTimeout(() => {
+                    btn.innerHTML = originalText;
+                    btn.classList.replace('bg-green-600', 'bg-blue-600');
+                }, 2000);
+            });
+        });
+    </script>
+</body>
+</html>
